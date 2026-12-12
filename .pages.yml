@@ -1,0 +1,266 @@
+{
+  "media": {
+    "input": "site/media",
+    "output": "/media"
+  },
+  "content": [
+    {
+      "name": "site",
+      "label": "Home and links",
+      "type": "file",
+      "path": "content/site.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Short site name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "heading",
+          "label": "Home page heading",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "intro",
+          "label": "Introduction",
+          "type": "rich-text",
+          "required": true
+        },
+        {
+          "name": "cover",
+          "label": "Cover image",
+          "type": "image",
+          "required": false
+        },
+        {
+          "name": "golfGenius",
+          "label": "Golf Genius URL",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "contact",
+          "label": "Website contact",
+          "type": "rich-text",
+          "required": true
+        },
+        {
+          "name": "cupIntro",
+          "label": "RP Cup history introduction",
+          "type": "string",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "schedule",
+      "label": "Schedule settings",
+      "type": "file",
+      "path": "content/schedule.json",
+      "format": "json",
+      "fields": [
+        {
+          "name": "season",
+          "label": "Featured season",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "dateNotice",
+          "label": "Schedule notice",
+          "type": "text",
+          "required": false
+        },
+        {
+          "name": "matchPlay",
+          "label": "Match Play windows",
+          "type": "rich-text",
+          "required": false
+        },
+        {
+          "name": "notes",
+          "label": "Season notes",
+          "type": "rich-text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "tournaments",
+      "label": "Tournament events",
+      "type": "collection",
+      "path": "content/tournaments",
+      "format": "json",
+      "filename": "{fields.season}-{primary}.json",
+      "view": {
+        "primary": "title",
+        "sort": "order",
+        "order": "asc"
+      },
+      "operations": {
+        "create": true,
+        "rename": false,
+        "delete": true
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "Event name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "season",
+          "label": "Season",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "month",
+          "label": "Month or schedule label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "order",
+          "label": "Order within season",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "dates",
+          "label": "Date or date range",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "start",
+          "label": "Start time",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "signup",
+          "label": "Sign-up opens",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "details",
+          "label": "Format details",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "history",
+      "label": "RP Cup results",
+      "type": "collection",
+      "path": "content/history",
+      "format": "json",
+      "filename": "{primary}.json",
+      "view": {
+        "primary": "year",
+        "sort": "year",
+        "order": "desc"
+      },
+      "operations": {
+        "create": true,
+        "rename": false,
+        "delete": true
+      },
+      "fields": [
+        {
+          "name": "year",
+          "label": "Year",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "winner",
+          "label": "Winning team",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "captain",
+          "label": "Winning captain",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "coCaptain",
+          "label": "Winning co-captain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "opponent",
+          "label": "Opposing team",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "opponentCaptain",
+          "label": "Opposing captain",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "opponentCoCaptain",
+          "label": "Opposing co-captain",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "result",
+          "label": "Result or score",
+          "type": "string",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "newsletter",
+      "label": "The LINK issues",
+      "type": "collection",
+      "path": "content/newsletter",
+      "format": "json",
+      "filename": "{primary}.json",
+      "view": {
+        "primary": "title",
+        "sort": "date",
+        "order": "desc"
+      },
+      "operations": {
+        "create": true,
+        "rename": false,
+        "delete": true
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "Issue title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "date",
+          "label": "Issue date (YYYY-MM-DD)",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "body",
+          "label": "Newsletter",
+          "type": "rich-text",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

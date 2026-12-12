@@ -1,0 +1,20 @@
+{
+  "name": "riverplace-mga",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "python3 -m http.server 8080 --bind 127.0.0.1 --directory dist"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "marked": "18.2.1",
+    "sanitize-html": "2.18.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "4.166.0"
+  }
+}

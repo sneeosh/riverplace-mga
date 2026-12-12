@@ -1,0 +1,8 @@
+{
+  "name": "riverplace-mga",
+  "compatibility_date": "2026-11-22",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash"
+  }
+}
