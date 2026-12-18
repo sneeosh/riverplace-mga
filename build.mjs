@@ -60,6 +60,7 @@ function layout(title, path, main) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+${path.startsWith('/archive/') ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} · ${escape(cfg.title)}</title>
 <link rel="stylesheet" href="/styles.css">
@@ -104,12 +105,8 @@ const issues = (await collection('newsletter')).sort((a, b) => b.date.localeComp
 if (!events.some((event) => event.season === schedule.season)) {
   throw new Error(`No tournaments match the featured season ${schedule.season}.`);
 }
-const seasons = [...new Set(events.map(({ season }) => season))].sort().reverse();
-seasons.splice(seasons.indexOf(schedule.season), 1);
-seasons.unshift(schedule.season);
-const archive2026 = await read('schedule-2026');
-const eventsBySeason = seasons.map((season) => {
-  const settings = season === schedule.season ? schedule : season === archive2026.season ? archive2026 : {};
+function seasonTable(settings, archived = false) {
+  const { season } = settings;
   return `<section class="season"><h3>${escape(season)} season</h3>
 ${settings.dateNotice ? `<p class="notice">${escape(settings.dateNotice)}</p>` : ''}
 <div class="table-scroll schedule-scroll" tabindex="0" role="region" aria-label="${escape(season)} tournament schedule"><table class="schedule-table" role="table">
@@ -121,13 +118,18 @@ ${events.filter((event) => event.season === season).sort((a, b) => a.order - b.o
 <td role="cell"><span class="event-label" aria-hidden="true">Sign-up opens</span>${escape(event.signup)}</td></tr>`).join('')}
 </tbody></table></div>
 ${settings.matchPlay ? `<section class="prose"><h3>Match Play windows</h3>${markdown(settings.matchPlay)}</section>` : ''}
-${settings.notes ? `<section class="prose"><h3>Season notes</h3>${settings === archive2026 ? '<p><strong>* Scores to be posted</strong></p>' : ''}${markdown(settings.notes)}</section>` : ''}
+${settings.notes ? `<section class="prose"><h3>Season notes</h3>${archived ? '<p><strong>* Scores to be posted</strong></p>' : ''}${markdown(settings.notes)}</section>` : ''}
 </section>`;
-}).join('');
+}
+
+const archive2026 = await read('schedule-2026');
+await render('/archive/2026/', '2026 tournament archive', `${pageHeader('Tournament archive')}
+<div class="wrap section tournament-schedule">${seasonTable(archive2026, true)}</div>`);
+
 const scheduleSection = `<section class="wrap section tournament-schedule" id="schedule" aria-labelledby="schedule-title">
 <div class="schedule-header"><h2 id="schedule-title">Tournament schedule</h2>
 <a class="button" href="${linkUrl(cfg.golfGenius)}">Registration and results</a></div>
-${eventsBySeason}
+${seasonTable(schedule)}
 </section>`;
 
 await render('/', 'Home', `${hero}
