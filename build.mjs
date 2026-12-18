@@ -107,7 +107,11 @@ if (!events.some((event) => event.season === schedule.season)) {
 const seasons = [...new Set(events.map(({ season }) => season))].sort().reverse();
 seasons.splice(seasons.indexOf(schedule.season), 1);
 seasons.unshift(schedule.season);
-const eventsBySeason = seasons.map((season) => `<section class="season"><h3>${escape(season)} season</h3>
+const archive2026 = await read('schedule-2026');
+const eventsBySeason = seasons.map((season) => {
+  const settings = season === schedule.season ? schedule : season === archive2026.season ? archive2026 : {};
+  return `<section class="season"><h3>${escape(season)} season</h3>
+${settings.dateNotice ? `<p class="notice">${escape(settings.dateNotice)}</p>` : ''}
 <div class="table-scroll schedule-scroll" tabindex="0" role="region" aria-label="${escape(season)} tournament schedule"><table class="schedule-table" role="table">
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Event</th><th role="columnheader" scope="col">Date</th><th role="columnheader" scope="col">Start</th><th role="columnheader" scope="col">Sign-up opens</th></tr></thead><tbody role="rowgroup">
 ${events.filter((event) => event.season === season).sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug)).map((event) =>
@@ -115,14 +119,15 @@ ${events.filter((event) => event.season === season).sort((a, b) => a.order - b.o
 <td class="event-date" role="cell"><small>${escape(event.month)}</small><span class="multiline">${escape(event.dates)}</span></td>
 <td role="cell"><span class="event-label" aria-hidden="true">Start</span>${escape(event.start)}</td>
 <td role="cell"><span class="event-label" aria-hidden="true">Sign-up opens</span>${escape(event.signup)}</td></tr>`).join('')}
-</tbody></table></div></section>`).join('');
+</tbody></table></div>
+${settings.matchPlay ? `<section class="prose"><h3>Match Play windows</h3>${markdown(settings.matchPlay)}</section>` : ''}
+${settings.notes ? `<section class="prose"><h3>Season notes</h3>${settings === archive2026 ? '<p><strong>* Scores to be posted</strong></p>' : ''}${markdown(settings.notes)}</section>` : ''}
+</section>`;
+}).join('');
 const scheduleSection = `<section class="wrap section tournament-schedule" id="schedule" aria-labelledby="schedule-title">
 <div class="schedule-header"><h2 id="schedule-title">Tournament schedule</h2>
 <a class="button" href="${linkUrl(cfg.golfGenius)}">Registration and results</a></div>
-${schedule.dateNotice ? `<p class="notice">${escape(schedule.dateNotice)}</p>` : ''}
 ${eventsBySeason}
-${schedule.matchPlay ? `<section class="prose"><h3>Match Play windows</h3>${markdown(schedule.matchPlay)}</section>` : ''}
-${schedule.notes ? `<section class="prose"><h3>Season notes</h3><p><strong>* Scores to be posted</strong></p>${markdown(schedule.notes)}</section>` : ''}
 </section>`;
 
 await render('/', 'Home', `${hero}
